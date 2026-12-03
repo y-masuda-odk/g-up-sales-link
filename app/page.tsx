@@ -560,6 +560,7 @@ export default function Home() {
                 <input
                   className="form-control"
                   type="email"
+                  autoComplete="username"
                   required
                   value={authEmail}
                   onChange={(event) => setAuthEmail(event.target.value)}
@@ -580,6 +581,9 @@ export default function Home() {
               <input
                 className="form-control"
                 type="password"
+                autoComplete={
+                  mode === 'login' ? 'current-password' : 'new-password'
+                }
                 minLength={mode === 'login' ? undefined : 12}
                 required
                 value={authPassword}
@@ -674,13 +678,10 @@ export default function Home() {
           <div className="brand-mark">
             <Handshake size={19} />
           </div>
-          <div className="flex-1">
+          <div className="app-brand">
             <strong>G-UP Sales Link</strong>
-            <p className="text-xs text-muted-foreground">
-              課題を、次の提案へ。
-            </p>
           </div>
-          <div className="text-right text-sm">
+          <div className="app-profile">
             <strong>{me.name}</strong>
             <p className="text-xs text-muted-foreground">
               {ownTeam?.name ?? '全体管理者'}
@@ -688,6 +689,7 @@ export default function Home() {
           </div>
           <button
             title="ログアウト"
+            aria-label="ログアウト"
             className="icon-button"
             onClick={async () => {
               await act('logout', {}, '');
@@ -699,23 +701,19 @@ export default function Home() {
         </div>
       </header>
       <div className="app-content">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold">営業連携ワークスペース</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            閲覧範囲に応じて、案件と商材を安全に共有します。
-          </p>
-        </div>
-        {notice && <output className="notice mb-4 block">{notice}</output>}
+        <h1 className="sr-only">営業連携ワークスペース</h1>
         <nav className="app-tabs" aria-label="メインメニュー">
           <button
             className={tab === 'cases' ? 'active' : ''}
+            aria-current={tab === 'cases' ? 'page' : undefined}
             onClick={() => setTab('cases')}
           >
             <ClipboardList size={17} />
-            案件
+            案件一覧
           </button>
           <button
             className={tab === 'accounts' ? 'active' : ''}
+            aria-current={tab === 'accounts' ? 'page' : undefined}
             onClick={() => setTab('accounts')}
           >
             <ContactRound size={17} />
@@ -723,6 +721,7 @@ export default function Home() {
           </button>
           <button
             className={tab === 'dashboard' ? 'active' : ''}
+            aria-current={tab === 'dashboard' ? 'page' : undefined}
             onClick={() => setTab('dashboard')}
           >
             <BarChart3 size={17} />
@@ -730,6 +729,7 @@ export default function Home() {
           </button>
           <button
             className={tab === 'inbox' ? 'active' : ''}
+            aria-current={tab === 'inbox' ? 'page' : undefined}
             onClick={() => setTab('inbox')}
           >
             <Send size={17} />
@@ -737,6 +737,7 @@ export default function Home() {
           </button>
           <button
             className={tab === 'products' ? 'active' : ''}
+            aria-current={tab === 'products' ? 'page' : undefined}
             onClick={() => setTab('products')}
           >
             <PackageOpen size={17} />
@@ -745,6 +746,7 @@ export default function Home() {
           {isAdmin && (
             <button
               className={tab === 'admin' ? 'active' : ''}
+              aria-current={tab === 'admin' ? 'page' : undefined}
               onClick={() => setTab('admin')}
             >
               <Settings2 size={17} />
@@ -752,6 +754,7 @@ export default function Home() {
             </button>
           )}
         </nav>
+        {notice && <output className="notice mb-4 block">{notice}</output>}
 
         {tab === 'cases' && (
           <div className="space-y-5">
@@ -776,6 +779,8 @@ export default function Home() {
               <label className="search-box">
                 <Search size={17} />
                 <input
+                  type="search"
+                  aria-label="案件を検索"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="営業先・部署・課題・商材・部隊で検索"
@@ -1461,12 +1466,14 @@ export default function Home() {
                 <div className="period-switch" aria-label="対象期間">
                   <button
                     className={dashboardPeriod === 'current' ? 'active' : ''}
+                    aria-pressed={dashboardPeriod === 'current'}
                     onClick={() => setDashboardPeriod('current')}
                   >
                     今期
                   </button>
                   <button
                     className={dashboardPeriod === 'next' ? 'active' : ''}
+                    aria-pressed={dashboardPeriod === 'next'}
                     onClick={() => setDashboardPeriod('next')}
                   >
                     来期
