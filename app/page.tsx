@@ -510,8 +510,8 @@ export default function Home() {
 
   if (loading)
     return (
-      <main className="auth-page">
-        <div className="surface auth-card">読み込み中…</div>
+      <main className="auth-page auth-loading">
+        <p role="status">読み込み中…</p>
       </main>
     );
 
@@ -523,18 +523,25 @@ export default function Home() {
         : 'login';
     return (
       <main className="auth-page">
-        <div className="surface auth-card">
-          <div className="brand-mark">
-            <Handshake size={23} />
+        <div className="auth-brand">
+          <div className="auth-brand-inner">
+            <div className="brand-mark">
+              <Handshake size={26} />
+            </div>
+            <p className="auth-brand-name">G-UP Sales Link</p>
+            <p className="auth-brand-summary">
+              部隊をまたいで、案件と商材を共有。
+            </p>
           </div>
-          <h1>G-UP Sales Link</h1>
-          <p className="muted">
+        </div>
+        <div className="auth-card">
+          <h1>
             {mode === 'acceptInvite'
-              ? '招待を受けて利用を開始'
+              ? '招待を受ける'
               : mode === 'bootstrap'
                 ? '初期管理者を設定'
-                : 'メールアドレスでログイン'}
-          </p>
+                : 'ログイン'}
+          </h1>
           <form
             onSubmit={async (event) => {
               event.preventDefault();
@@ -672,7 +679,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
           <div className="brand-mark">
@@ -700,60 +707,60 @@ export default function Home() {
           </button>
         </div>
       </header>
+      <nav className="app-tabs" aria-label="メインメニュー">
+        <button
+          className={tab === 'cases' ? 'active' : ''}
+          aria-current={tab === 'cases' ? 'page' : undefined}
+          onClick={() => setTab('cases')}
+        >
+          <ClipboardList size={17} />
+          案件一覧
+        </button>
+        <button
+          className={tab === 'accounts' ? 'active' : ''}
+          aria-current={tab === 'accounts' ? 'page' : undefined}
+          onClick={() => setTab('accounts')}
+        >
+          <ContactRound size={17} />
+          営業先リスト
+        </button>
+        <button
+          className={tab === 'dashboard' ? 'active' : ''}
+          aria-current={tab === 'dashboard' ? 'page' : undefined}
+          onClick={() => setTab('dashboard')}
+        >
+          <BarChart3 size={17} />
+          ダッシュボード
+        </button>
+        <button
+          className={tab === 'inbox' ? 'active' : ''}
+          aria-current={tab === 'inbox' ? 'page' : undefined}
+          onClick={() => setTab('inbox')}
+        >
+          <Send size={17} />
+          個別相談
+        </button>
+        <button
+          className={tab === 'products' ? 'active' : ''}
+          aria-current={tab === 'products' ? 'page' : undefined}
+          onClick={() => setTab('products')}
+        >
+          <PackageOpen size={17} />
+          商材台帳
+        </button>
+        {isAdmin && (
+          <button
+            className={tab === 'admin' ? 'active' : ''}
+            aria-current={tab === 'admin' ? 'page' : undefined}
+            onClick={() => setTab('admin')}
+          >
+            <Settings2 size={17} />
+            管理
+          </button>
+        )}
+      </nav>
       <div className="app-content">
         <h1 className="sr-only">営業連携ワークスペース</h1>
-        <nav className="app-tabs" aria-label="メインメニュー">
-          <button
-            className={tab === 'cases' ? 'active' : ''}
-            aria-current={tab === 'cases' ? 'page' : undefined}
-            onClick={() => setTab('cases')}
-          >
-            <ClipboardList size={17} />
-            案件一覧
-          </button>
-          <button
-            className={tab === 'accounts' ? 'active' : ''}
-            aria-current={tab === 'accounts' ? 'page' : undefined}
-            onClick={() => setTab('accounts')}
-          >
-            <ContactRound size={17} />
-            営業先リスト
-          </button>
-          <button
-            className={tab === 'dashboard' ? 'active' : ''}
-            aria-current={tab === 'dashboard' ? 'page' : undefined}
-            onClick={() => setTab('dashboard')}
-          >
-            <BarChart3 size={17} />
-            進行中ダッシュボード
-          </button>
-          <button
-            className={tab === 'inbox' ? 'active' : ''}
-            aria-current={tab === 'inbox' ? 'page' : undefined}
-            onClick={() => setTab('inbox')}
-          >
-            <Send size={17} />
-            個別相談
-          </button>
-          <button
-            className={tab === 'products' ? 'active' : ''}
-            aria-current={tab === 'products' ? 'page' : undefined}
-            onClick={() => setTab('products')}
-          >
-            <PackageOpen size={17} />
-            商材台帳
-          </button>
-          {isAdmin && (
-            <button
-              className={tab === 'admin' ? 'active' : ''}
-              aria-current={tab === 'admin' ? 'page' : undefined}
-              onClick={() => setTab('admin')}
-            >
-              <Settings2 size={17} />
-              管理
-            </button>
-          )}
-        </nav>
         {notice && <output className="notice mb-4 block">{notice}</output>}
 
         {tab === 'cases' && (

@@ -51,9 +51,10 @@
   --ring: oklch(0.67 0.13 200);
   --app-ink: #123b5a;
   --app-text-secondary: #496274;
-  --app-line: #d7e2ea;
   --app-selected: #e6f2f7;
   --app-focus: #146789;
+  --app-sidebar: #10283e;
+  --app-sidebar-text: #d3e2ed;
   --radius: 0.7rem;
   --font-app:
     'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
@@ -168,21 +169,49 @@
 
 /* MVP application screens */
 .auth-page {
-  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   place-items: center;
-  padding: 24px;
+  background: var(--card);
+}
+.auth-page.auth-loading {
+  grid-template-columns: 1fr;
+  color: var(--app-text-secondary);
+}
+.auth-brand {
+  display: grid;
+  align-items: center;
+  justify-self: stretch;
+  align-self: stretch;
+  padding: clamp(24px, 6vw, 96px);
+  background: var(--app-sidebar);
+  color: white;
+}
+.auth-brand .brand-mark {
+  width: 52px;
+  height: 52px;
+  background: #d9eef6;
+  color: var(--app-ink);
+}
+.auth-brand-name {
+  margin-top: 24px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.auth-brand-summary {
+  margin-top: 14px;
+  color: var(--app-sidebar-text);
 }
 .auth-card {
-  width: min(100%, 430px);
-  padding: 32px;
-}
-.auth-card > .muted {
-  margin-top: 4px;
+  width: min(100%, 464px);
+  padding: 36px 32px;
 }
 .auth-card h1 {
-  margin-top: 16px;
-  font-size: 1.5rem;
+  font-size: 1.875rem;
   font-weight: 800;
 }
 .auth-card form {
@@ -201,6 +230,7 @@
   flex: none;
 }
 .app-header {
+  grid-column: 1 / -1;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -208,13 +238,19 @@
   border-bottom: 1px solid var(--border);
 }
 .app-header-inner {
-  max-width: 1440px;
-  margin: auto;
   min-height: 64px;
   padding: 10px 24px;
   display: flex;
   align-items: center;
   gap: 14px;
+}
+.app-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  background: var(--background);
+  color: var(--foreground);
 }
 .app-brand,
 .app-profile {
@@ -231,16 +267,21 @@
   font-size: 0.875rem;
 }
 .app-content {
-  max-width: 1440px;
-  margin: auto;
-  padding: 16px 24px 64px;
+  min-width: 0;
+  width: min(100%, 1500px);
+  margin-inline: auto;
+  padding: 28px 28px 64px;
 }
 .app-tabs {
+  position: sticky;
+  top: 65px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-self: start;
+  min-height: calc(100svh - 65px);
   gap: 4px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--app-line);
+  padding: 22px 14px;
+  background: var(--app-sidebar);
 }
 .app-tabs button {
   display: inline-flex;
@@ -248,20 +289,29 @@
   gap: 8px;
   min-height: 44px;
   padding: 9px 13px;
-  border-bottom: 2px solid transparent;
-  border-radius: 8px 8px 0 0;
-  color: var(--app-text-secondary);
+  border-radius: 8px;
+  color: var(--app-sidebar-text);
   font-size: 0.875rem;
+  text-align: start;
   font-weight: 700;
   cursor: pointer;
 }
+.app-tabs svg {
+  flex: none;
+}
 .app-tabs button:hover {
-  background: var(--muted);
+  background: #1c3b54;
+  color: white;
 }
 .app-tabs button.active {
   background: var(--app-selected);
-  border-bottom-color: var(--app-focus);
   color: var(--app-ink);
+}
+.app-tabs button:focus-visible {
+  outline-color: #79d6e5;
+}
+.app-content > div > section:first-child > .section-head .section-title {
+  font-size: 1.5rem;
 }
 .section-head {
   display: flex;
@@ -919,6 +969,20 @@ a:focus-visible,
   border-radius: 3px;
 }
 @media (max-width: 850px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+  .app-tabs {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 0;
+    padding: 10px 16px;
+  }
+  .app-content {
+    padding: 20px 20px 48px;
+  }
   .form-grid,
   .product-checks,
   .switch-grid,
@@ -945,6 +1009,26 @@ a:focus-visible,
     align-items: stretch;
   }
 }
+@media (max-width: 640px) {
+  .auth-page:not(.auth-loading) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    place-items: start center;
+  }
+  .auth-brand {
+    padding: 24px;
+  }
+  .auth-brand-name {
+    margin-top: 14px;
+    font-size: 1.75rem;
+  }
+  .auth-brand-summary {
+    margin-top: 6px;
+  }
+  .auth-card {
+    padding: 28px 24px;
+  }
+}
 @media (max-width: 540px) {
   .app-header-inner,
   .app-content {
@@ -952,18 +1036,12 @@ a:focus-visible,
     padding-right: 16px;
   }
   .app-tabs {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-bottom: 8px;
-    margin-bottom: 16px;
   }
   .app-tabs button {
     text-align: start;
     padding: 8px;
     border-radius: 8px;
-  }
-  .app-tabs svg {
-    flex: none;
   }
   .section-head {
     flex-wrap: wrap;
